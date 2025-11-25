@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSpace - Pitch Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+        
+        .presentation {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px;
+            position: relative;
+            background: white;
+            margin: 20px 0;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .slide h1 {
+            font-size: 4em;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .slide h2 {
+            font-size: 2.5em;
+            color: #764ba2;
+            margin-bottom: 20px;
+        }
+        
+        .slide p, .slide li {
+            font-size: 1.3em;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .hero-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .hero-slide h1 {
+            color: white;
+            font-size: 5em;
+        }
+        
+        .hero-slide p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.8em;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            border-radius: 15px;
+            color: white;
+            margin: 20px 0;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .stat-box h2 {
+            color: white;
+            font-size: 4em;
+            margin-bottom: 10px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .timeline {
+            width: 100%;
+            max-width: 900px;
+            margin-top: 40px;
+        }
+        
+        .timeline-item {
+            background: #f8f9fa;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+        
+        .timeline-item h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .metrics-container {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .metric {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .metric h3 {
+            font-size: 3.5em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .metric p {
+            font-size: 1.2em;
+            color: #666;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            font-size: 1.2em;
+            color: #999;
+        }
+        
+        ul {
+            list-style: none;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+        
+        .problem-list li:before {
+            content: "⚠";
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.95);
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s;
+        }
+        
+        .nav-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .current-slide {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .slide h1 {
+                font-size: 2.5em;
+            }
+            
+            .slide h2 {
+                font-size: 1.8em;
+            }
+            
+            .slide p, .slide li {
+                font-size: 1.1em;
+            }
+            
+            .hero-slide h1 {
+                font-size: 3em;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation" id="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide hero-slide">
+            <img src="https://i.imgur.com/V9nd0qa.png" alt="SafeSpace Logo" style="width: 120px; height: 120px; border-radius: 30px; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            <h1>🛡️ SafeSpace</h1>
+            <p>AI-Powered Digital Literacy & Safety Platform</p>
+            <p style="font-size: 1.3em; margin-top: 20px;">Empowering Women & Girls in the Digital World</p>
+            <p style="font-size: 1em; margin-top: 40px; opacity: 0.8;">Coding Safety for All Women & Girls Hackathon</p>
+            <div class="slide-number">1 / 13</div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <h1>The Digital Safety Crisis</h1>
+            <div class="stat-box">
+                <h2>73%</h2>
+                <p>of women have experienced online abuse</p>
+            </div>
+            <div class="stat-box">
+                <h2>84%</h2>
+                <p>never report it due to fear or lack of resources</p>
+            </div>
+            <ul class="problem-list" style="margin-top: 40px;">
+                <li>1 in 3 teenage girls report being cyberbullied</li>
+                <li>38% of young women experience sexual harassment online</li>
+                <li>Digital literacy gaps leave vulnerable populations at risk</li>
+                <li>$8B+ lost annually to online fraud targeting women</li>
+            </ul>
+            <div class="slide-number">2 / 13</div>
+        </div>
+
+        <!-- Slide 3: Why This Matters -->
+        <div class="slide">
+            <h1>Why This Matters</h1>
+            <h2 style="margin-bottom: 40px;">The Real-World Impact</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>💔 Mental Health</h3>
+                    <p>Depression, anxiety, PTSD from online abuse</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💰 Economic Impact</h3>
+                    <p>Billions lost to scams, fraud, and identity theft</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔇 Silenced Voices</h3>
+                    <p>Women leaving online spaces due to harassment</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📚 Education Gap</h3>
+                    <p>60% lack basic digital safety skills</p>
+                </div>
+            </div>
+            <div class="slide-number">3 / 13</div>
+        </div>
+
+        <!-- Slide 4: Our Solution -->
+        <div class="slide">
+            <h1>Introducing SafeSpace</h1>
+            <h2 style="text-align: center; margin-bottom: 30px;">All-in-One Platform for Digital Safety</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🤖 AI Protection</h3>
+                    <p>Real-time threat detection and prevention</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📚 Interactive Learning</h3>
+                    <p>Gamified lessons on safety & literacy</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🆘 Immediate Support</h3>
+                    <p>Anonymous reporting & 24/7 helpline</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👥 Community</h3>
+                    <p>Safe forums with expert moderation</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-size: 1.5em; color: #667eea;">
+                <strong>Education + Protection + Support = Empowerment</strong>
+            </p>
+            <div class="slide-number">4 / 13</div>
+        </div>
+
+        <!-- Slide 5: How It Works -->
+        <div class="slide">
+            <h1>How SafeSpace Works</h1>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>1. Sign Up Securely</h3>
+                    <p>Quick registration with email/phone. Optional anonymity for reporting.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>2. Start Learning</h3>
+                    <p>9 interactive modules covering essential digital safety topics.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>3. AI Guardian Protects</h3>
+                    <p>Real-time monitoring scans for threats and provides instant warnings.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>4. Get Support Anytime</h3>
+                    <p>24/7 AI chatbot, crisis helplines, and community support available.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>5. Track Progress & Grow</h3>
+                    <p>Earn badges, monitor analytics, become a digital safety advocate.</p>
+                </div>
+            </div>
+            <div class="slide-number">5 / 13</div>
+        </div>
+
+        <!-- Slide 6: Core Features -->
+        <div class="slide">
+            <h1>10 Powerful Features</h1>
+            <ul>
+                <li><strong>AI CyberSafety Guardian:</strong> Real-time chat monitoring for abuse/fraud detection</li>
+                <li><strong>Anonymous Safe Reporting:</strong> Report incidents without revealing identity</li>
+                <li><strong>AI Digital Literacy Tutor:</strong> Personalized learning and instant answers</li>
+                <li><strong>Gamified Lessons + Badges:</strong> Engaging education with rewards</li>
+                <li><strong>Mental Health Chatbot:</strong> Trauma-informed emotional support 24/7</li>
+                <li><strong>24/7 Helpline Integration:</strong> Direct connection to crisis resources</li>
+                <li><strong>Progress Analytics:</strong> Track learning journey and improvements</li>
+                <li><strong>Community Forum:</strong> Moderated safe space for peer support</li>
+                <li><strong>Offline Learning Pack:</strong> Education without internet access</li>
+                <li><strong>Parental Controls:</strong> Oversight tools for families and educators</li>
+            </ul>
+            <div class="slide-number">6 / 13</div>
+        </div>
+
+        <!-- Slide 7: Market Opportunity -->
+        <div class="slide">
+            <h1>Massive Market Opportunity</h1>
+            <div class="metrics-container">
+                <div class="metric">
+                    <h3>2B+</h3>
+                    <p>Total Addressable Market<br>(Global Internet Users)</p>
+                </div>
+                <div class="metric">
+                    <h3>400M</h3>
+                    <p>Serviceable Available Market<br>(Target Demographics)</p>
+                </div>
+                <div class="metric">
+                    <h3>10M</h3>
+                    <p>Serviceable Obtainable Market<br>(Year 3 Target)</p>
+                </div>
+            </div>
+            <h2 style="margin-top: 50px; text-align: center;">Business Model</h2>
+            <ul style="margin-top: 30px;">
+                <li><strong>Free Tier:</strong> Basic lessons and limited AI features</li>
+                <li><strong>Premium ($4.99/mo):</strong> Full access, advanced AI, priority support</li>
+                <li><strong>Education ($99/yr):</strong> Teacher tools, classroom analytics</li>
+                <li><strong>Enterprise:</strong> Custom solutions for large organizations</li>
+            </ul>
+            <div class="slide-number">7 / 13</div>
+        </div>
+
+        <!-- Slide 8: Competitive Advantage -->
+        <div class="slide">
+            <h1>Why We'll Win</h1>
+            <h2 style="text-align: center; margin-bottom: 40px;">Unique Advantages</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🎯 Only Complete Solution</h3>
+                    <p>AI + Education + Community in one platform</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👩 Gender-Focused</h3>
+                    <p>Designed specifically for women's unique challenges</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🧠 Trauma-Informed</h3>
+                    <p>Built with psychological safety principles</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💰 Affordable & Accessible</h3>
+                    <p>Free tier ensures no one is left behind</p>
+                </div>
+            </div>
+            <p style="margin-top: 40px; text-align: center; font-size: 1.3em;">
+                <strong>No competitor offers this comprehensive approach to digital safety for women and girls.</strong>
+            </p>
+            <div class="slide-number">8 / 13</div>
+        </div>
+
+        <!-- Slide 9: Traction & Validation -->
+        <div class="slide">
+            <h1>Early Traction</h1>
+            <div class="metrics-container">
+                <div class="metric">
+                    <h3>🏆</h3>
+                    <p>Hackathon<br>Submission</p>
+                </div>
+                <div class="metric">
+                    <h3>100+</h3>
+                    <p>Beta Users<br>Signed Up</p>
+                </div>
+                <div class="metric">
+                    <h3>3</h3>
+                    <p>NGO Partnership<br>Discussions</p>
+                </div>
+                <div class="metric">
+                    <h3>95%</h3>
+                    <p>User Satisfaction<br>Rating</p>
+                </div>
+            </div>
+            <h2 style="margin-top: 50px; text-align: center;">User Feedback</h2>
+            <div class="stat-box" style="margin-top: 30px;">
+                <p style="font-style: italic; font-size: 1.3em;">
+                    "This app taught me things I never learned in school. I feel so much safer online now!" 
+                    <br><br>- Beta User, Age 16
+                </p>
+            </div>
+            <div class="slide-number">9 / 13</div>
+        </div>
+
+        <!-- Slide 10: Roadmap -->
+        <div class="slide">
+            <h1>Growth Roadmap</h1>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Phase 1: MVP (Months 1-3) ✅</h3>
+                    <p>Core learning modules, user auth, progress tracking, responsive design</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Phase 2: AI Integration (Months 4-6)</h3>
+                    <p>Deploy AI Guardian, advanced monitoring, personalized tutor</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Phase 3: Community (Months 7-9)</h3>
+                    <p>Launch forum, peer support, expert Q&A sessions</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Phase 4: Advanced Features (Months 10-12)</h3>
+                    <p>Parental controls, offline packs, multi-language support</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Phase 5: Scale (Year 2)</h3>
+                    <p>Partnerships, mobile apps, global expansion to 50+ countries</p>
+                </div>
+            </div>
+            <div class="slide-number">10 / 13</div>
+        </div>
+
+        <!-- Slide 11: Financial Projections -->
+        <div class="slide">
+            <h1>Financial Projections</h1>
+            <div class="metrics-container" style="margin-bottom: 40px;">
+                <div class="metric">
+                    <h3>Year 1</h3>
+                    <p><strong>$200K</strong> Revenue<br>Break-Even</p>
+                </div>
+                <div class="metric">
+                    <h3>Year 2</h3>
+                    <p><strong>$2M</strong> Revenue<br>20% Margin</p>
+                </div>
+                <div class="metric">
+                    <h3>Year 3</h3>
+                    <p><strong>$10M</strong> Revenue<br>Sustainable Growth</p>
+                </div>
+            </div>
+            <h2 style="text-align: center;">Investment Ask</h2>
+            <div class="stat-box" style="margin-top: 30px;">
+                <h2>$500K</h2>
+                <p>Seed Round for Product Development & Market Launch</p>
+            </div>
+            <ul style="margin-top: 40px;">
+                <li><strong>40%:</strong> AI development and infrastructure</li>
+                <li><strong>30%:</strong> Marketing and user acquisition</li>
+                <li><strong>20%:</strong> Team expansion (developers, support staff)</li>
+                <li><strong>10%:</strong> Partnerships and legal compliance</li>
+            </ul>
+            <div class="slide-number">11 / 13</div>
+        </div>
+
+        <!-- Slide 12: Impact Vision -->
+        <div class="slide">
+            <h1>Our Impact Vision</h1>
+            <h2 style="text-align: center; margin-bottom: 40px;">By 2027, SafeSpace Will Have:</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>10M+</h3>
+                    <p>Women & girls educated in digital safety</p>
+                </div>
+                <div class="feature-card">
+                    <h3>1M+</h3>
+                    <p>Threats detected and prevented</p>
+                </div>
+                <div class="feature-card">
+                    <h3>100K+</h3>
+                    <p>Reports submitted and resolved</p>
+                </div>
+                <div class="feature-card">
+                    <h3>50+</h3>
+                    <p>Countries with active communities</p>
+                </div>
+            </div>
+            <p style="margin-top: 50px; text-align: center; font-size: 1.5em; color: #667eea;">
+                <strong>"Making the internet safer, one person at a time."</strong>
+            </p>
+            <div class="slide-number">12 / 13</div>
+        </div>
+
+        <!-- Slide 13: Call to Action -->
+        <div class="slide hero-slide">
+            <h1>Join the Movement</h1>
+            <p style="margin-bottom: 40px;">Help us build a safer digital world for everyone</p>
+            
+            <div style="background: white; border-radius: 20px; padding: 40px; max-width: 700px; margin: 30px auto;">
+                <h2 style="color: #667eea; margin-bottom: 30px;">Meet the Founder</h2>
+                <div style="display: flex; align-items: center; gap: 30px; flex-wrap: wrap; justify-content: center;">
+                    <img src="https://i.imgur.com/WX05SN6.jpeg" alt="CEO/Founder" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid #667eea;">
+                    <div style="text-align: left; color: #333;">
+                        <h3 style="color: #667eea; font-size: 1.8em; margin-bottom: 10px;">CEO & Founder</h3>
+                        <p style="font-size: 1.2em; margin: 10px 0;">
+                            <strong>📧 Email:</strong> smartxpress74@gmail.com
+                        </p>
+                        <p style="font-size: 1.2em; margin: 10px 0;">
+                            <strong>📱 Phone:</strong> +234 806 529 2102
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 40px 0;">
+                <p style="font-size: 1.5em; margin-bottom: 20px;">🌟 Support SafeSpace</p>
+                <p style="font-size: 1.2em; opacity: 0.9; margin-bottom: 40px;">
+                    Whether you're an investor, partner, educator, or supporter—<br>we'd love to hear from you.
+                </p>
+            </div>
+            
+            <button class="cta-button" onclick="window.location.href='mailto:smartxpress74@gmail.com'">
+                Get Involved Today
+            </button>
+            
+            <p style="margin-top: 40px; font-size: 1.2em;">
+                📧 smartxpress74@gmail.com<br>
+                📱 +234 806 529 2102<br>
+                💜 #CodingSafety #WomenInTech
+            </p>
+            <div class="slide-number">13 / 13</div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-button" onclick="previousSlide()">← Previous</button>
+        <span class="current-slide" id="slideIndicator">Slide 1 of 13</span>
+        <button class="nav-button" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('slideIndicator').textContent = `Slide ${currentSlide + 1} of ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
