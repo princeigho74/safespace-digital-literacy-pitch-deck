@@ -433,10 +433,15 @@ Existing digital literacy programs often:
 ## 👥 Team & Contributors
 
 ### Founder & CEO
+**Qualifications:**
+- 🤖 AI Software Engineer
+- 💻 Software Developer
+- 🔬 Science Lab Technologist
+
 **Contact Information:**
 - 📧 Email: smartxpress74@gmail.com
 - 📱 Phone: +234 806 529 2102
-- 💼 Role: Vision, Strategy, Product Development
+- 💼 Role: Vision, Strategy, Product Development, AI Integration
 
 ### Core Team (Suggested Structure)
 - **Product Lead**: Vision, strategy, partnerships
